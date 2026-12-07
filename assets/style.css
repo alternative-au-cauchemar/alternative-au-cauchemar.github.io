@@ -98,7 +98,8 @@ em { font-style: italic; }
 .ch-num { font-size: 2.6rem; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; grid-row: span 2; }
 .ch-head h2 { font-weight: 500; font-size: 1.55rem; line-height: 1.2; margin: 0; }
 .ch-count { font: .8rem/1.4 var(--sans); color: var(--ink-2); }
-.ch-lesson { grid-column: 2; justify-self: start; margin-top: .45rem; font: 500 .82rem/1.35 var(--sans); text-decoration: none;
+.ch-links { grid-column: 2; display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .45rem; }
+.ch-lesson { font: 500 .82rem/1.35 var(--sans); text-decoration: none;
   border: 1px solid var(--rule); border-radius: 999px; padding: .2rem .7rem; }
 .ch-lesson:hover { border-color: var(--accent); }
 .ch-lesson span { color: var(--accent); margin-right: .2rem; }
@@ -145,3 +146,11 @@ mark { background: var(--mark); color: inherit; padding: 0 1px; border-radius: 2
 }
 .card.video .nothumb { display: grid; place-items: center; background: var(--paper); border-bottom: 1px dashed var(--rule);
   color: var(--ink-2); font: .85rem/1.3 var(--sans); }
+
+.card.support { display: flex; flex-direction: column; }
+.card.support .v-meta { margin: 0 0 .4rem; }
+.s-titles { list-style: none; margin: 0 0 .8rem; padding: 0; font-size: 1.02rem; line-height: 1.35; }
+.s-titles li + li { margin-top: .35rem; }
+.pdf-page { font: .78rem/1 var(--sans); margin-left: .2rem; }
+.card.support .v-links { margin: auto 0 0; }
+.card.support .pdf { font-weight: 600; text-decoration: none; }
