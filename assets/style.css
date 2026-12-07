@@ -98,6 +98,10 @@ em { font-style: italic; }
 .ch-num { font-size: 2.6rem; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; grid-row: span 2; }
 .ch-head h2 { font-weight: 500; font-size: 1.55rem; line-height: 1.2; margin: 0; }
 .ch-count { font: .8rem/1.4 var(--sans); color: var(--ink-2); }
+.ch-lesson { grid-column: 2; justify-self: start; margin-top: .45rem; font: 500 .82rem/1.35 var(--sans); text-decoration: none;
+  border: 1px solid var(--rule); border-radius: 999px; padding: .2rem .7rem; }
+.ch-lesson:hover { border-color: var(--accent); }
+.ch-lesson span { color: var(--accent); margin-right: .2rem; }
 .entries { list-style: none; margin: 0; padding: 0; }
 .entry { padding: .9rem 0; border-bottom: 1px solid var(--rule); }
 .entry:target { background: var(--mark); margin: 0 -.75rem; padding-left: .75rem; padding-right: .75rem; border-radius: 4px; }
@@ -117,6 +121,18 @@ mark { background: var(--mark); color: inherit; padding: 0 1px; border-radius: 2
 .extra > p { color: var(--ink-2); max-width: 46rem; }
 .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1.25rem; }
 .card { background: var(--paper-2); border: 1px solid var(--rule); border-radius: 8px; padding: 1.1rem; }
+.card.video { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.card.video .thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink); }
+.card.video img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s; }
+.card.video .thumb:hover img { transform: scale(1.03); }
+.card.video .play { position: absolute; inset: 0; margin: auto; width: 3.2rem; height: 3.2rem; border-radius: 50%;
+  background: rgba(0, 0, 0, .6); color: #fff; display: grid; place-items: center; font-size: 1.1rem; padding-left: .2rem; }
+.card.video .thumb:hover .play { background: var(--accent); }
+.v-meta { font: 600 .72rem/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: .9rem 1rem .3rem; }
+.card.video h3 { font-weight: 500; font-size: 1.05rem; line-height: 1.3; margin: 0 1rem .6rem; }
+.card.video h3 a { color: var(--ink); text-decoration: none; }
+.card.video h3 a:hover { color: var(--accent-ink); }
+.v-links { font: .8rem/1.4 var(--sans); margin: auto 1rem 1rem; color: var(--ink-2); }
 .card.placeholder { border-style: dashed; color: var(--ink-2); font-family: var(--sans); font-size: .9rem; }
 
 .foot { margin-top: 48px; padding: 28px 0 40px; border-top: 1px solid var(--rule); color: var(--ink-2); font: .85rem/1.5 var(--sans); }
