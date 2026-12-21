@@ -5,6 +5,7 @@
 // (tous jusqu'à deux mots, au moins 60 % au-delà). Les mots en commun sont surlignés.
 (function () {
   const q = document.getElementById('q');
+  const qp = document.getElementById('qp');   // case Page (absente tant qu'on n'a pas les pages)
   const count = document.getElementById('qcount');
   const none = document.getElementById('noresult');
   const chapters = [...document.querySelectorAll('.chapter')];
@@ -46,12 +47,16 @@
     let terms = tokens(q.value).filter(t => !STOP.has(t) && (t.length > 1 || /\d/.test(t)));
     terms = [...new Set(terms)];
     const need = terms.length <= 2 ? terms.length : Math.ceil(terms.length * 0.6);
+    const pg = qp ? parseInt(qp.value, 10) : NaN;
+    // page d'une entrée : « 34 » ou « 34-35 » ; on garde l'entrée si la page demandée est dans l'intervalle
+    const onPage = el => { const m = (el.dataset.page || '').match(/\d+/g); if (!m) return false;
+      const a = +m[0], b = +(m[1] || m[0]); return pg >= a && pg <= b; };
     let shown = 0;
     entries.forEach(e => {
       e.el.innerHTML = e.html;
       const ctx = e.el.querySelector('details.where');
       const hit = terms.filter(t => has(e.words, t) || has(e.ctxWords, t));
-      const ok = !terms.length || hit.length >= need;
+      const ok = (!terms.length || hit.length >= need) && (isNaN(pg) || onPage(e.el));
       e.el.hidden = !ok;
       if (ctx) ctx.open = !!(ok && terms.length && hit.some(t => has(e.ctxWords, t)));
       if (ok) { shown++; if (terms.length) highlight(e.el, hit); }
@@ -62,9 +67,10 @@
       tocLinks[i] && tocLinks[i].parentElement.classList.toggle('dim', !any);
     });
     none.hidden = shown > 0;
-    count.textContent = terms.length ? `${shown} référence${shown > 1 ? 's' : ''} sur ${entries.length}` : '';
+    count.textContent = (terms.length || !isNaN(pg)) ? `${shown} référence${shown > 1 ? 's' : ''} sur ${entries.length}` : '';
   }
   q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 150); });
+  if (qp) qp.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 150); });
 
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(items => {
